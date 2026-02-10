@@ -1,0 +1,126 @@
+{
+  // ══════════════════════════════════════════════════════════════════════════
+  // CONFIGURATION VS CODE - GITHUB COPILOT POUR DATA ANALYSTS
+  // ══════════════════════════════════════════════════════════════════════════
+
+  // ────────────────────────────────────────────────────────────────────────────
+  // GITHUB COPILOT - Configuration principale
+  // ────────────────────────────────────────────────────────────────────────────
+
+  // Activer les suggestions inline de Copilot
+  "editor.inlineSuggest.enabled": true,
+
+  // Activation par type de fichier
+  "github.copilot.enable": {
+    "*": true,
+    "python": true,
+    "sql": true,
+    "markdown": true,
+    "json": true,
+    "yaml": true,
+    "csv": true,
+    "plaintext": false,
+    "env": false
+  },
+
+  // Activer l'indexation du workspace pour les recherches @codebase
+  "github.copilot.chat.indexing.enabled": true,
+
+  // Activer les fichiers d'instructions personnalisées
+  "github.copilot.chat.useInstructionFiles.enabled": true,
+
+  // Instructions pour la génération de messages de commit
+  "github.copilot.chat.commitMessageGeneration.instructions": [
+    {
+      "text": "Rédiger les messages de commit en français. Format: <type>(<scope>): <description courte>. Types autorisés: feat (nouvelle fonctionnalité), fix (correction), docs (documentation), refactor (refactoring), test (tests), data (données/requêtes). Scope: nom du module ou de la table concernée."
+    }
+  ],
+
+  // Instructions pour la revue de code
+  "github.copilot.chat.codeReviewInstructions": [
+    {
+      "text": "Lors de la revue de code, vérifier: 1) Sécurité SQL (injections, requêtes paramétrées), 2) Performance (index, requêtes N+1), 3) Conformité PEP8 pour Python, 4) Présence de docstrings et commentaires, 5) Gestion des erreurs appropriée, 6) Absence de credentials en dur."
+    }
+  ],
+
+  // Délai avant affichage des suggestions (en ms)
+  "github.copilot.inlineSuggest.debounce": 75,
+
+  // ────────────────────────────────────────────────────────────────────────────
+  // PYTHON - Configuration
+  // ────────────────────────────────────────────────────────────────────────────
+
+  "[python]": {
+    "editor.defaultFormatter": "ms-python.black-formatter",
+    "editor.formatOnSave": true,
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit"
+    }
+  },
+
+  // Analyse de type Python (Pylance)
+  "python.analysis.typeCheckingMode": "basic",
+  "python.analysis.autoImportCompletions": true,
+  "python.analysis.inlayHints.functionReturnTypes": true,
+  "python.analysis.inlayHints.variableTypes": false,
+
+  // Linting Python
+  "python.linting.enabled": true,
+
+  // ────────────────────────────────────────────────────────────────────────────
+  // SQL - Configuration
+  // ────────────────────────────────────────────────────────────────────────────
+
+  "[sql]": {
+    "editor.defaultFormatter": "mtxr.sqltools",
+    "editor.formatOnSave": true,
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+    "editor.wordWrap": "on"
+  },
+
+  // SQLTools - Configuration par défaut
+  "sqltools.format": {
+    "reservedWordCase": "upper",
+    "language": "postgresql"
+  },
+
+  // ────────────────────────────────────────────────────────────────────────────
+  // ÉDITEUR - Paramètres généraux
+  // ────────────────────────────────────────────────────────────────────────────
+
+  "editor.formatOnSave": true,
+  "editor.fontSize": 14,
+  "editor.lineHeight": 1.6,
+  "editor.minimap.enabled": true,
+  "editor.bracketPairColorization.enabled": true,
+  "editor.guides.bracketPairs": true,
+  "editor.suggestSelection": "first",
+  "editor.wordWrap": "off",
+
+  // ────────────────────────────────────────────────────────────────────────────
+  // FICHIERS - Exclusions et associations
+  // ────────────────────────────────────────────────────────────────────────────
+
+  "files.associations": {
+    "*.sql": "sql",
+    "*.ddl": "sql",
+    "*.dml": "sql"
+  },
+
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/.pytest_cache": true,
+    "**/*.pyc": true,
+    ".env": false
+  },
+
+  // ────────────────────────────────────────────────────────────────────────────
+  // TERMINAL
+  // ────────────────────────────────────────────────────────────────────────────
+
+  "terminal.integrated.defaultProfile.linux": "bash",
+  "terminal.integrated.fontSize": 13
+}
